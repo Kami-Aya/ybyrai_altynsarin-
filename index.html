@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ыбырай Мұрасы: Дәстүрден Цифрлық Тәрбиеге</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (классикалық тақырыптар) және Montserrat (заманауи кириллица/қазақ мәтіні) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tealDeep: '#0F5C6E',
+                        tealDark: '#093D4A',
+                        steppeGold: '#D49B35',
+                        goldLight: '#F3E5C8',
+                        parchment: '#FAF7F0',
+                        slateDark: '#1E293B',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Арнайы стильдер мен қазақ ою-өрнек паттерні */
+        body {
+            background-color: #FAF7F0;
+            color: #1E293B;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .ornament-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 C35 15, 45 15, 55 30 C45 45, 35 45, 30 55 C25 45, 15 45, 5 30 C15 15, 25 15, 30 5 Z' fill='none' stroke='%23D49B35' stroke-width='0.8' stroke-opacity='0.14'/%3E%3Ccircle cx='30' cy='30' r='4' fill='none' stroke='%230F5C6E' stroke-width='0.8' stroke-opacity='0.14'/%3E%3C/svg%3E");
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #D49B35 0%, #B88022 100%);
+        }
+
+        .teal-gradient {
+            background: linear-gradient(135deg, #0F5C6E 0%, #083B47 100%);
+        }
+
+        /* Карточка анимациясы */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(15, 92, 110, 0.18);
+        }
+
+        /* Навигация активті сілтеме */
+        .nav-link.active {
+            color: #D49B35;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: #D49B35;
+            margin-top: 2px;
+            border-radius: 2px;
+        }
+
+        /* Модальді терезе анимациясы */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-steppeGold selection:text-white">
+
+    <!-- ==================== НАВИГАЦИЯ ==================== -->
+    <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-steppeGold/25 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Логотип -->
+                <a href="#hero" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-xl teal-gradient flex items-center justify-center text-steppeGold shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Қазақ оюы мен кітап символы -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            <circle cx="12" cy="10" r="2.5" stroke="#D49B35"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-tealDeep tracking-wide block leading-none">ЫБЫРАЙ МҰРАСЫ</span>
+                        <span class="text-[11px] uppercase tracking-widest text-steppeGold font-semibold">Цифрлық педагогика</span>
+                    </div>
+                </a>
+
+                <!-- Десктоп мәзір -->
+                <nav class="hidden md:flex space-x-7 text-sm font-medium text-slateDark">
+                    <a href="#hero" class="nav-link active hover:text-tealDeep transition-colors py-1">Басты бет</a>
+                    <a href="#bridge" class="nav-link hover:text-tealDeep transition-colors py-1">Дәстүр мен Цифр</a>
+                    <a href="#anthology" class="nav-link hover:text-tealDeep transition-colors py-1">Хрестоматия</a>
+                    <a href="#quiz" class="nav-link hover:text-tealDeep transition-colors py-1">Викторина</a>
+                    <a href="#generator" class="nav-link hover:text-tealDeep transition-colors py-1">Сабақ генераторы</a>
+                </nav>
+
+                <!-- Мобильді мәзір батырмасы -->
+                <button id="mobile-menu-btn" aria-label="Мәзірді ашу" class="md:hidden p-2.5 rounded-xl text-tealDeep hover:bg-steppeGold/15 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильді ашылмалы мәзір -->
+        <div id="mobile-menu" class="hidden md:hidden bg-parchment border-b border-steppeGold/30 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#hero" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-tealDeep bg-steppeGold/10">Басты бет</a>
+            <a href="#bridge" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slateDark hover:bg-steppeGold/10">Дәстүр мен Цифр көпірі</a>
+            <a href="#anthology" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slateDark hover:bg-steppeGold/10">Цифрлық хрестоматия</a>
+            <a href="#quiz" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slateDark hover:bg-steppeGold/10">Интерактивті викторина</a>
+            <a href="#generator" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slateDark hover:bg-steppeGold/10">Сабақ жоспары генераторы</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. HERO SECTION (БАСТЫ БЕТ) ==================== -->
+        <section id="hero" class="relative overflow-hidden ornament-bg pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-steppeGold/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Сол жақ: Негізгі мәтін -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-tealDeep/10 border border-tealDeep/20 text-tealDeep text-xs sm:text-sm font-semibold">
+                            <span>🎓 Педагогикалық жоба • 1-курс</span>
+                            <span class="text-steppeGold">•</span>
+                            <span>1841 — 2026</span>
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-tealDeep leading-tight">
+                            ЫБЫРАЙ МҰРАСЫ: <br>
+                            <span class="text-steppeGold">ДӘСТҮРДЕН ЦИФРЛЫҚ ТӘРБИЕГЕ</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slateDark/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Ұлы ағартушы Ыбырай Алтынсариннің XIX ғасырдағы <em>«Кел, балалар, оқылық!»</em> ұраны мен гуманистік педагогикасы бүгінгі XXI ғасырдың цифрлық білім беру кеңістігінде қалай жаңғырады? Болашақ педагогтерге арналған интерактивті әдістемелік платформа.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#bridge" class="w-full sm:w-auto px-7 py-3.5 rounded-xl teal-gradient text-white font-semibold shadow-lg hover:opacity-95 transition-all flex items-center justify-center space-x-2">
+                                <span>Зерттеуді бастау</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </a>
+                            <a href="#generator" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white border-2 border-steppeGold text-tealDeep font-semibold hover:bg-goldLight/40 transition-all text-center">
+                                Сабақ идеясын құрастыру
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Оң жақ: Күннің нақыл сөзі (Интерактивті виджет) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-steppeGold/30 relative">
+                            <!-- Сәндік бұрыш оюы -->
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                                <div class="flex items-center space-x-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-steppeGold"></span>
+                                    <h2 class="font-serif text-xl font-bold text-tealDeep">Күннің нақыл сөзі</h2>
+                                </div>
+                                <span id="quote-counter" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-parchment text-tealDeep">1 / 5</span>
+                            </div>
+
+                            <div class="min-h-[185px] flex flex-col justify-between">
+                                <div>
+                                    <svg class="w-8 h-8 text-steppeGold/40 mb-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                    </svg>
+                                    <blockquote id="quote-text" class="font-serif text-xl sm:text-2xl font-bold text-slateDark italic leading-snug mb-4">
+                                        «Бір Аллаға сиынып, кел, балалар, оқылық, оқығанды көңілге ықыласпен тоқылық!»
+                                    </blockquote>
+                                </div>
+
+                                <div class="bg-parchment rounded-xl p-3.5 border-l-4 border-tealDeep">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-tealDeep mb-1">Цифрлық дәуірдегі мәні:</p>
+                                    <p id="quote-interpretation" class="text-xs sm:text-sm text-slateDark/85 leading-relaxed">
+                                        Бүгінгі таңда «оқу» — тек кітап парақтау ғана емес, ақпаратты сыни тұрғыда сүзгіден өткізу және цифрлық білім ресурстарын саналы меңгеру.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button id="next-quote-btn" class="mt-6 w-full py-3 px-4 rounded-xl bg-steppeGold/15 hover:bg-steppeGold text-tealDeep hover:text-white font-semibold text-sm transition-all flex items-center justify-center space-x-2 cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                <span>Келесі нақыл сөзді оқу</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ДӘСТҮР МЕН ЦИФР КӨПІРІ ==================== -->
+        <section id="bridge" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-steppeGold font-bold text-xs uppercase tracking-widest">Сабақтастық принципі</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-tealDeep mt-2 mb-4">
+                        Дәстүр мен Цифр көпірі
+                    </h2>
+                    <p class="text-slateDark/80 text-sm sm:text-base">
+                        Ыбырай Алтынсарин негізін қалаған 4 іргелі педагогикалық ұстанымның заманауи цифрлық білім беру технологияларымен үндестігін таңдап көріңіз.
+                    </p>
+                </div>
+
+                <!-- Интерактивті таб батырмалары -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" id="pillar-tabs">
+                    <button data-index="0" class="pillar-tab active text-left p-4 rounded-2xl border-2 border-tealDeep bg-tealDeep text-white shadow-md transition-all cursor-pointer">
+                        <div class="text-xs opacity-80 font-medium mb-1">01 • Ұстаным</div>
+                        <div class="font-bold text-base sm:text-lg">Сауат ашу → Цифрлық AI</div>
+                    </button>
+                    <button data-index="1" class="pillar-tab text-left p-4 rounded-2xl border-2 border-slate-200 bg-parchment text-slateDark hover:border-steppeGold transition-all cursor-pointer">
+                        <div class="text-xs text-steppeGold font-semibold mb-1">02 • Ұстаным</div>
+                        <div class="font-bold text-base sm:text-lg">Еңбекке баулу → STEAM</div>
+                    </button>
+                    <button data-index="2" class="pillar-tab text-left p-4 rounded-2xl border-2 border-slate-200 bg-parchment text-slateDark hover:border-steppeGold transition-all cursor-pointer">
+                        <div class="text-xs text-steppeGold font-semibold mb-1">03 • Ұстаным</div>
+                        <div class="font-bold text-base sm:text-lg">Адамгершілік → Киберэтика</div>
+                    </button>
+                    <button data-index="3" class="pillar-tab text-left p-4 rounded-2xl border-2 border-slate-200 bg-parchment text-slateDark hover:border-steppeGold transition-all cursor-pointer">
+                        <div class="text-xs text-steppeGold font-semibold mb-1">04 • Ұстаным</div>
+                        <div class="font-bold text-base sm:text-lg">Көрнекілік → VR / AR</div>
+                    </button>
+                </div>
+
+                <!-- Салыстыру панелі -->
+                <div id="pillar-content" class="bg-parchment rounded-3xl p-6 sm:p-10 border border-steppeGold/30 shadow-inner">
+                    <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 items-stretch">
+                        
+                        <!-- Дәстүрлі көзқарас (XIX ғасыр) -->
+                        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold mb-4">
+                                    XIX ғасыр • Ыбырай дәстүрі
+                                </div>
+                                <h3 id="trad-title" class="font-serif text-2xl sm:text-3xl font-bold text-slateDark mb-3">
+                                    Сауат ашу және ана тілінде оқыту
+                                </h3>
+                                <p id="trad-desc" class="text-sm sm:text-base text-slateDark/80 leading-relaxed mb-5">
+                                    Ыбырай қазақ балаларына арнап тұңғыш «Қазақ хрестоматиясын» жазды. Ол балаларды түсініксіз жаттанды сөздерден арылтып, таза ана тілінде оқуға, жазуға және білімді өмірде қолдануға үйретті.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-amber-800">
+                                <span>📜 Негізгі құрал: «Қазақ хрестоматиясы» (1879 ж.)</span>
+                            </div>
+                        </div>
+
+                        <!-- Ортадағы көпір белгісі -->
+                        <div class="lg:col-span-1 flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full gold-gradient text-white flex items-center justify-center shadow-md font-bold text-xl rotate-90 lg:rotate-0">
+                                ⇄
+                            </div>
+                        </div>
+
+                        <!-- Цифрлық балама (XXI ғасыр) -->
+                        <div class="lg:col-span-5 bg-tealDeep text-white rounded-2xl p-6 sm:p-7 shadow-md flex flex-col justify-between">
+                            <div>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-steppeGold text-slateDark text-xs font-bold mb-4">
+                                    XXI ғасыр • Цифрлық тәрбие
+                                </div>
+                                <h3 id="digi-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3">
+                                    Цифрлық сауаттылық және Жасанды интеллект (AI)
+                                </h3>
+                                <p id="digi-desc" class="text-sm sm:text-base text-white/90 leading-relaxed mb-5">
+                                    Бүгінгі сауаттылық — ақпараттық кеңістікте бағдарлану, фейк жаңалықтарды ажырату және жасанды интеллект (ChatGPT, білім беру платформалары) құралдарын білім алуға тиімді пайдалану.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-white/15 flex items-center text-xs font-semibold text-goldLight">
+                                <span id="digi-tools">💻 Заманауи құралдар: Электронды оқулықтар, AI-ассистенттер</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ЦИФРЛЫҚ ХРЕСТОМАТИЯ ==================== -->
+        <section id="anthology" class="py-16 sm:py-24 ornament-bg border-t border-steppeGold/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                    <div>
+                        <span class="text-steppeGold font-bold text-xs uppercase tracking-widest">Интерактивті кітапхана</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-tealDeep mt-2">
+                            Цифрлық хрестоматия
+                        </h2>
+                        <p class="text-slateDark/80 text-sm sm:text-base mt-2 max-w-2xl">
+                            Шығарманы таңдап, оның толық мәтінін, тәрбиелік түйінін және заманауи цифрлық сабақта қолдану әдістемесін ашыңыз.
+                        </p>
+                    </div>
+
+                    <!-- Іздеу өрісі -->
+                    <div class="w-full md:w-72">
+                        <div class="relative">
+                            <input type="text" id="story-search" placeholder="Шығарма атауын іздеу..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-steppeGold/40 text-sm focus:outline-none focus:border-tealDeep shadow-sm">
+                            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Категория фильтрлері -->
+                <div class="flex flex-wrap gap-2 mb-8" id="category-filters">
+                    <button data-cat="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tealDeep text-white transition-all cursor-pointer">Барлығы</button>
+                    <button data-cat="білім" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slateDark border border-slate-200 hover:border-steppeGold transition-all cursor-pointer">Білім мен ғылым</button>
+                    <button data-cat="еңбек" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slateDark border border-slate-200 hover:border-steppeGold transition-all cursor-pointer">Еңбек тәрбиесі</button>
+                    <button data-cat="адамгершілік" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slateDark border border-slate-200 hover:border-steppeGold transition-all cursor-pointer">Адамгершілік</button>
+                </div>
+
+                <!-- Шығармалар торы -->
+                <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- JavaScript арқылы толтырылады -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ИНТЕРАКТИВТІ ВИКТОРИНА ==================== -->
+        <section id="quiz" class="py-16 sm:py-24 bg-tealDeep text-white relative overflow-hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-10">
+                    <span class="text-steppeGold font-bold text-xs uppercase tracking-widest">Біліміңді тексер</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">
+                        Педагогикалық викторина
+                    </h2>
+                    <p class="text-white/80 text-sm sm:text-base mt-2">
+                        Ыбырай Алтынсариннің өмірі, шығармалары және цифрлық педагогика бойынша 5 сұраққа жауап беріп, болашақ педагог сертификатын алыңыз!
+                    </p>
+                </div>
+
+                <div class="bg-white text-slateDark rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-steppeGold">
+                    <!-- Прогресс жолағы -->
+                    <div id="quiz-header" class="mb-6">
+                        <div class="flex justify-between text-xs font-bold text-tealDeep mb-2">
+                            <span id="quiz-progress-text">Сұрақ 1 / 5</span>
+                            <span id="quiz-score-text">Ұпай: 0</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="bg-steppeGold h-full transition-all duration-300" style="width: 20%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Сұрақ блогы -->
+                    <div id="quiz-body">
+                        <h3 id="quiz-question" class="font-serif text-2xl sm:text-3xl font-bold text-slateDark mb-6">
+                            Сұрақ жүктелуде...
+                        </h3>
+                        <div id="quiz-options" class="space-y-3">
+                            <!-- Жауап нұсқалары -->
+                        </div>
+                        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl text-sm font-medium"></div>
+                        <div class="mt-6 flex justify-end">
+                            <button id="quiz-next-btn" class="hidden px-6 py-3 rounded-xl teal-gradient text-white font-semibold text-sm hover:opacity-95 transition-all cursor-pointer">
+                                Келесі сұрақ →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Нәтиже / Сертификат блогы -->
+                    <div id="quiz-result" class="hidden text-center py-4">
+                        <div class="w-20 h-20 mx-auto rounded-full gold-gradient text-white flex items-center justify-center text-4xl shadow-lg mb-4">
+                            🏆
+                        </div>
+                        <span class="text-xs uppercase tracking-widest font-bold text-steppeGold">Викторина аяқталды</span>
+                        <h3 id="result-rank" class="font-serif text-3xl sm:text-4xl font-bold text-tealDeep mt-1 mb-2">
+                            Болашақ жаңашыл педагог!
+                        </h3>
+                        <p id="result-summary" class="text-slateDark/80 text-sm sm:text-base max-w-lg mx-auto mb-6">
+                            Сіз 5 сұрақтың 5-еуіне дұрыс жауап бердіңіз.
+                        </p>
+                        <div class="bg-parchment border border-steppeGold/40 rounded-2xl p-5 max-w-md mx-auto mb-6 text-left">
+                            <div class="text-xs text-slate-500">Электронды белгіше:</div>
+                            <div class="font-bold text-tealDeep text-base mt-0.5">«Ыбырай ізбасары — Цифрлық ұстаз»</div>
+                            <div class="text-xs text-slate-600 mt-2">Педагогикалық құзыреттілік деңгейі расталды.</div>
+                        </div>
+                        <button id="quiz-restart-btn" class="px-7 py-3 rounded-xl bg-tealDeep text-white font-semibold text-sm hover:bg-tealDark transition-all cursor-pointer">
+                            Қайта тапсыру
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. САБАҚ ЖОСПАРЫ ГЕНЕРАТОРЫ ==================== -->
+        <section id="generator" class="py-16 sm:py-24 bg-parchment border-t border-steppeGold/20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-steppeGold font-bold text-xs uppercase tracking-widest">Педагог құралы</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-tealDeep mt-2 mb-3">
+                        Цифрлық сабақ идеясы генераторы
+                    </h2>
+                    <p class="text-slateDark/80 text-sm sm:text-base">
+                        Болашақ мұғалімдерге арналған тәжірибелік конструктор: сынып деңгейі мен тәрбиелік құндылықты таңдаңыз — жүйе Ыбырай шығармасы мен заманауи цифрлық платформа негізінде дайын сабақ сценарийін құрастырады.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-steppeGold/30">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Сынып таңдау -->
+                        <div>
+                            <label for="grade-select" class="block text-sm font-bold text-tealDeep mb-2">1. Сынып деңгейін таңдаңыз:</label>
+                            <select id="grade-select" class="w-full p-3.5 rounded-xl bg-parchment border border-steppeGold/40 text-slateDark font-medium text-sm focus:outline-none focus:border-tealDeep">
+                                <option value="1-4">1–4 сынып (Бастауыш буын)</option>
+                                <option value="5-7">5–7 сынып (Орта буын)</option>
+                                <option value="8-9">8–9 сынып (Жоғары буын)</option>
+                            </select>
+                        </div>
+
+                        <!-- Құндылық таңдау -->
+                        <div>
+                            <label for="value-select" class="block text-sm font-bold text-tealDeep mb-2">2. Тәрбиелік құндылықты таңдаңыз:</label>
+                            <select id="value-select" class="w-full p-3.5 rounded-xl bg-parchment border border-steppeGold/40 text-slateDark font-medium text-sm focus:outline-none focus:border-tealDeep">
+                                <option value="білім">Білімге құштарлық және оқу</option>
+                                <option value="еңбек">Еңбекқорлық және кәсіп</option>
+                                <option value="адамгершілік">Адамгершілік және мейірім</option>
+                                <option value="табиғат">Табиғатты қорғау және экология</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="generate-lesson-btn" class="w-full py-4 rounded-xl gold-gradient text-white font-bold text-base shadow-md hover:opacity-95 transition-all cursor-pointer flex items-center justify-center space-x-2">
+                        <span>✨ Сабақ идеясын құрастыру</span>
+                    </button>
+
+                    <!-- Генерацияланған сабақ жоспары нәтижесі -->
+                    <div id="lesson-output" class="mt-8 bg-parchment rounded-2xl p-6 sm:p-8 border-2 border-tealDeep/20">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-steppeGold/30 pb-4 mb-5">
+                            <div>
+                                <span id="lesson-badge" class="inline-block px-3 py-1 rounded-lg bg-tealDeep text-white text-xs font-bold mb-1">1–4 сынып • Білімге құштарлық</span>
+                                <h3 id="lesson-title" class="font-serif text-2xl font-bold text-tealDeep">
+                                    «Кел, балалар, оқылық!» — Интерактивті білім саяхаты
+                                </h3>
+                            </div>
+                            <button id="copy-lesson-btn" class="px-4 py-2.5 rounded-xl bg-white border border-tealDeep text-tealDeep hover:bg-tealDeep hover:text-white text-xs font-bold transition-all flex items-center space-x-1.5 self-start cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <span>Жоспарды көшіру</span>
+                            </button>
+                        </div>
+
+                        <div id="lesson-details" class="space-y-4 text-sm text-slateDark">
+                            <!-- JS арқылы толтырылады -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-tealDark text-white py-12 border-t-4 border-steppeGold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <div class="font-serif text-2xl font-bold text-steppeGold">ЫБЫРАЙ МҰРАСЫ: ДӘСТҮРДЕН ЦИФРЛЫҚ ТӘРБИЕГЕ</div>
+                    <p class="text-white/75 text-sm mt-1">Ұлы ағартушы педагогикасын заманауи білім беру технологияларымен ұштастыру жобасы</p>
+                </div>
+                <div class="text-center md:text-right text-xs text-white/70 space-y-1">
+                    <div class="font-semibold text-goldLight text-sm">Педагогикалық жоба • 1-курс • 2026</div>
+                    <div>Болашақ педагогтердің цифрлық құзыреттілігін дамытуға арналған</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ШЫҒАРМАНЫ ОҚУ МОДАЛЬДІ ТЕРЕЗЕСІ ==================== -->
+    <div id="story-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-steppeGold modal-animate">
+            <div class="sticky top-0 bg-tealDeep text-white px-6 py-4 flex justify-between items-center rounded-t-2xl">
+                <div>
+                    <span id="modal-category" class="text-[11px] uppercase tracking-wider bg-steppeGold text-slateDark font-bold px-2.5 py-0.5 rounded">Білім</span>
+                    <h3 id="modal-title" class="font-serif text-2xl font-bold mt-1">Шығарма атауы</h3>
+                </div>
+                <button id="close-modal-btn" aria-label="Жабу" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- Шығарма мәтіні -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Шығарма мәтіні / Үзінді:</h4>
+                    <div id="modal-text" class="bg-parchment p-5 rounded-2xl border border-steppeGold/30 font-serif text-lg sm:text-xl text-slateDark leading-relaxed whitespace-pre-line">
+                    </div>
+                </div>
+
+                <!-- Тәрбиелік мәні -->
+                <div class="bg-amber-50/80 border-l-4 border-steppeGold p-4 rounded-r-xl">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">💡 Тәрбиелік мәні:</h4>
+                    <p id="modal-moral" class="text-sm text-slateDark/90 leading-relaxed"></p>
+                </div>
+
+                <!-- Цифрлық сабақта қолдану идеясы -->
+                <div class="bg-tealDeep/10 border-l-4 border-tealDeep p-4 rounded-r-xl">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-tealDeep mb-1">💻 Цифрлық сабақта қолдану идеясы:</h4>
+                    <p id="modal-digital-idea" class="text-sm text-slateDark/90 leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Хабарлама (Toast notification) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-tealDeep text-white px-5 py-3.5 rounded-xl shadow-xl border border-steppeGold flex items-center space-x-2 text-sm font-medium">
+        <span>✅</span>
+        <span id="toast-message">Мәтін алмасу буферіне көшірілді!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ЛОГИКА ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. КҮННІҢ НАҚЫЛ СӨЗДЕРІ (ДЕРЕКТЕР МЕН ЛОГИКА)
+            const quotes = [
+                {
+                    text: "«Бір Аллаға сиынып, кел, балалар, оқылық, оқығанды көңілге ықыласпен тоқылық!»",
+                    interpretation: "Бүгінгі таңда «оқу» — тек кітап парақтау ғана емес, ақпаратты сыни тұрғыда сүзгіден өткізу және цифрлық білім ресурстарын саналы меңгеру."
+                },
+                {
+                    text: "«Аз жұмысты қиынсынсаң — көп жұмысқа тап боларсың; азға қанағат қылмасаң — көптен құр қаларсың.»",
+                    interpretation: "Жобалық оқыту мен IT-дағдыларды меңгеруде жүйелілік пен табандылық танытқан оқушы ғана үлкен жетістікке жетеді."
+                },
+                {
+                    text: "«Егер балалар бірдемені түсінбейтін болса, онда оқытушы оларды кіналауға тиісті емес, оларға түсіндіре алмай отырған өзін кіналауға тиіс.»",
+                    interpretation: "Заманауи педагог күрделі тақырыпты интерактивті визуализация, анимация және геймификация арқылы қолжетімді етіп жеткізуі тиіс."
+                },
+                {
+                    text: "«Өнер-білім бәрі де оқуменен табылған.»",
+                    interpretation: "Цифрлық дәуірде үздіксіз білім алу (Lifelong Learning) және жаңа технологияларды игеру — кәсіби табыстың басты кепілі."
+                },
+                {
+                    text: "«Істің болуына емес, оның қалай болуына назар аудар.»",
+                    interpretation: "Академиялық адалдық пен цифрлық этика: жасанды интеллектті дайын көшіру үшін емес, сапалы білім алу үшін қолдану маңызды."
+                }
+            ];
+
+            let currentQuoteIdx = 0;
+            const quoteTextEl = document.getElementById('quote-text');
+            const quoteInterpEl = document.getElementById('quote-interpretation');
+            const quoteCounterEl = document.getElementById('quote-counter');
+            const nextQuoteBtn = document.getElementById('next-quote-btn');
+
+            nextQuoteBtn.addEventListener('click', () => {
+                currentQuoteIdx = (currentQuoteIdx + 1) % quotes.length;
+                quoteTextEl.textContent = quotes[currentQuoteIdx].text;
+                quoteInterpEl.textContent = quotes[currentQuoteIdx].interpretation;
+                quoteCounterEl.textContent = `${currentQuoteIdx + 1} / ${quotes.length}`;
+            });
+
+            // 2. ДӘСТҮР МЕН ЦИФР КӨПІРІ (ИНТЕРАКТИВТІ ТАБТАР)
+            const pillarsData = [
+                {
+                    tradTitle: "Сауат ашу және ана тілінде оқыту",
+                    tradDesc: "Ыбырай қазақ балаларына арнап тұңғыш «Қазақ хрестоматиясын» жазды. Ол балаларды түсініксіз жаттанды сөздерден арылтып, таза ана тілінде оқуға, жазуға және білімді өмірде қолдануға үйретті.",
+                    digiTitle: "Цифрлық сауаттылық және Жасанды интеллект (AI)",
+                    digiDesc: "Бүгінгі сауаттылық — ақпараттық кеңістікте бағдарлану, фейк жаңалықтарды ажырату және жасанды интеллект (AI) құралдарын білім алу мен зерттеуге тиімді пайдалану.",
+                    digiTools: "💻 Заманауи құралдар: Электронды оқулықтар, AI-ассистенттер, интерактивті тренажерлер"
+                },
+                {
+                    tradTitle: "Еңбекке баулу және қолөнер мектептері",
+                    tradDesc: "Ыбырай Торғайда қолөнер және ауылшаруашылық мектептерін ашты. Ол теориялық білімнің нақты еңбекпен, кәсіппен ұштасуын басты мақсат етіп қойды.",
+                    digiTitle: "Жобалық оқыту (PBL) және STEAM білім беру",
+                    digiDesc: "Оқушылар тек теорияны жаттап қоймай, нақты өмірлік мәселелерді шешетін цифрлық жобалар, 3D-модельдер, робототехника және бағдарламалау өнімдерін жасайды.",
+                    digiTools: "🚀 Заманауи құралдар: Scratch, Tinkercad, Arduino, STEAM-зертханалар"
+                },
+                {
+                    tradTitle: "Адамгершілік пен имандылық тәрбиесі",
+                    tradDesc: "«Таза бұлақ», «Әке мен бала» әңгімелері арқылы Ыбырай жас ұрпақты мейірімділікке, адалдыққа, үлкенді сыйлауға және қоғамға пайдалы болуға тәрбиеледі.",
+                    digiTitle: "Цифрлық этика және киберқауіпсіздік",
+                    digiDesc: "Интернет кеңістігіндегі мәдениет, кибербуллингтің алдын алу, жеке деректерді қорғау және желідегі адамгершілік жауапкершілікті қалыптастыру.",
+                    digiTools: "🛡️ Заманауи құралдар: Цифрлық азаматтық курстары, интерактивті кейс-талдаулар"
+                },
+                {
+                    tradTitle: "Көрнекілік және табиғатпен байланыс әдісі",
+                    tradDesc: "Ыбырай сабақта нақты заттарды, табиғат құбылыстарын көрсету арқылы баланың қызығушылығын оятып, байқағыштық қабілетін дамытуды талап етті.",
+                    digiTitle: "Интерактивті мультимедиа және VR/AR",
+                    digiDesc: "Виртуалды зертханалар, 3D-экскурсиялар, интерактивті карталар мен инфографика арқылы күрделі құбылыстарды көзбен көріп, тәжірибе жасау.",
+                    digiTools: "🥽 Заманауи құралдар: Canva, Genially, PhET симуляциялары, AR-қосымшалар"
+                }
+            ];
+
+            const pillarTabs = document.querySelectorAll('.pillar-tab');
+            const tradTitleEl = document.getElementById('trad-title');
+            const tradDescEl = document.getElementById('trad-desc');
+            const digiTitleEl = document.getElementById('digi-title');
+            const digiDescEl = document.getElementById('digi-desc');
+            const digiToolsEl = document.getElementById('digi-tools');
+
+            pillarTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const idx = parseInt(tab.getAttribute('data-index'));
+                    
+                    // Таб стильдерін жаңарту
+                    pillarTabs.forEach(t => {
+                        t.classList.remove('bg-tealDeep', 'text-white', 'border-tealDeep', 'shadow-md');
+                        t.classList.add('bg-parchment', 'text-slateDark', 'border-slate-200');
+                        t.querySelector('div:first-child').classList.remove('opacity-80');
+                        t.querySelector('div:first-child').classList.add('text-steppeGold');
+                    });
+
+                    tab.classList.remove('bg-parchment', 'text-slateDark', 'border-slate-200');
+                    tab.classList.add('bg-tealDeep', 'text-white', 'border-tealDeep', 'shadow-md');
+                    tab.querySelector('div:first-child').classList.remove('text-steppeGold');
+                    tab.querySelector('div:first-child').classList.add('opacity-80');
+
+                    // Контентті жаңарту
+                    const data = pillarsData[idx];
+                    tradTitleEl.textContent = data.tradTitle;
+                    tradDescEl.textContent = data.tradDesc;
+                    digiTitleEl.textContent = data.digiTitle;
+                    digiDescEl.textContent = data.digiDesc;
+                    digiToolsEl.textContent = data.digiTools;
+                });
+            });
+
+            // 3. ЦИФРЛЫҚ ХРЕСТОМАТИЯ (ШЫҒАРМАЛАР ЖӘНЕ МОДАЛЬ)
+            const stories = [
+                {
+                    id: 1,
+                    title: "Кел, балалар, оқылық!",
+                    category: "білім",
+                    categoryLabel: "Білім мен ғылым",
+                    excerpt: "Бір Аллаға сиынып, кел, балалар, оқылық, оқығанды көңілге ықыласпен тоқылық!",
+                    fullText: "Бір Аллаға сиынып,\nКел, балалар, оқылық,\nОқығанды көңілге\nЫқыласпен тоқылық!\n\nІстің болар қайыры\nБастасаңыз аллалап,\nОқымаған жүреді\nҚараңғыны қармалап.\n\nКел, балалар, оқылық,\nОқығанды көңілге\nЫқыласпен тоқылық!\nОқысаңыз, балалар,\nШамнан шырақ жағылар,\nТілегенің алдыңнан\nІздемей-ақ табылар.",
+                    moral: "Білім — қараңғылықтан жарыққа шығаратын шамшырақ. Оқуға деген ықылас пен ынта адамды биік мұраттарға жеткізеді.",
+                    digitalIdea: "Оқушылармен бірге Canva немесе Padlet тақтасында «XXI ғасырдың білім шамшырақтары» атты цифрлық постер жасау. Өлең жолдары бойынша Wordwall платформасында сәйкестендіру ойынын өткізу."
+                },
+                {
+                    id: 2,
+                    title: "Әке мен бала",
+                    category: "еңбек",
+                    categoryLabel: "Еңбек тәрбиесі",
+                    excerpt: "Бір адам он жасар баласын ертіп, егіннен жаяу келе жатса, жолда қалған бір ескі тағаны көріп...",
+                    fullText: "Бір адам он жасар баласын ертіп, егіннен жаяу келе жатса, жолда қалған бір ескі тағаны көріп, баласына айтты:\n— Анау тағаны, балам, ала жүр! — деді.\nБала әкесіне:\n— Сынып қалған ескі тағаны алып не қылайын? — деді.\nӘкесі үндемеді, тағаны өзі іліп алды да, жүре берді. Қаланың шетінде темірші ұсталар бар екен, соған жеткен соң, әкесі қайрылып, манағы тағаны соларға үш тиынға сатты. Одан біраз жер өткен соң, шие сатып отырғандардан ол үш тиынға бірталай шие сатып алды.\nСонымен шиені орамалына түйіп, шетінен өзі бір-бірлеп алып жеп, баласына қарамай аяңдап жүре берді. Біраз жер өткен соң, әкесінің қолынан бір шие жерге түседі. Артында келе жатқан бала тым-ақ қызығып келеді екен, жерге түскен шиені жалма-жан жерден алып, аузына салды. Біраздан соң және бір шие, одан біраз өткен соң және бір шие, сонымен әр жерде бір әкесінің қолынан түскен шиені он шақты рет иіліп, жерден алып жеді. Ең соңында әкесі тоқтап тұрып, баласына шиені орамалымен беріп тұрып айтты:\n— Көрдің бе, мана тағаны жамансынып, жерден бір ғана іліп көтеруге еріндің, енді сол тағаға алған шиенің жерге түскенін аламын деп, бір еңкеюдің орнына он еңкейдің. Бұдан былай есіңде болсын: аз жұмысты қиынсынсаң — көп жұмысқа тап боларсың; азға қанағат қылмасаң — көптен құр қаларсың, — деді.",
+                    moral: "Кішкентай іске ерінбеу, еңбекті бағалау және ұқыптылық. Бүгін жасалмаған шағын іс ертең үлкен қиындық тудырады.",
+                    digitalIdea: "Әңгіме желісі бойынша оқушыларға StoryboardThat немесе комикс жасау қосымшасында 4 кадрлық цифрлық комикс құрастыруды тапсыру және «Тайм-менеджмент» тақырыбында пікірталас ұйымдастыру."
+                },
+                {
+                    id: 3,
+                    title: "Таза бұлақ",
+                    category: "адамгершілік",
+                    categoryLabel: "Адамгершілік",
+                    excerpt: "Үш жолаушы бір бұлақтың басында кездесіп, тастағы жазудың мәнін талқылайды...",
+                    fullText: "Үш жолаушы бір бұлақтың басында бір-біріне кез болыпты. Бұлақ бір тастақ жерден шыққан, айналасы қалың біткен ағаш жапырақтары бұлақтың үстіне төгіліп, суы мұздай, салқын, шыныдай жылтылдап тұрған сонша әдемі, таза бұлақ екен.\nСу шыққан жеріне бір қазанға тас қойылып, оған: «Ей, жолаушы, болсаң, осы таза бұлақтай бол!» — деп жазылыпты.\nҮш жолаушы бұлақтан су ішіп қанған соң, жазуды оқып, біреуі саудагер екен, ол айтты:\n— Бұл бұлақ тыным алмай ағып, алыс жерлерге барады, сөйтіп өзіне пайда келтіреді. Сен де тынбай еңбек етсең, мұратыңа жетесің дегені.\nЕкіншісі молда екен, ол айтты:\n— Бұлақ кімге болса да сусын береді, ақы сұрамайды. Сен де біреуге жақсылық етсең, ешкімнен ақы дәметпе дегені.\nҮшіншісі көркем келген бір әдемі жігіт екен, ол үндемей тұрды. Жолдастары: «Сен не ойлайсың?» — дегенде, жігіт айтты:\n— Бұл бұлақтың суы бір орында тұрып қалса, шөп-шалам түсіп, лайланар еді. Ол тынбай ағып, тазаланып тұрады. Сен де көңіліңді, бойыңды таза сақта, жамандыққа жолама дегені, — депті.",
+                    moral: "Адам жан дүниесінің тазалығы, риясыз жақсылық жасау және үнемі рухани даму үстінде болу.",
+                    digitalIdea: "Сыныпты 3 топқа бөліп, Google Docs немесе Miro тақтасында әр жолаушының көзқарасын заманауи мысалдармен (волонтерлік, экология, өзін-өзі дамыту) байланыстыратын интеллект-карта (Mind Map) жасау."
+                },
+                {
+                    id: 4,
+                    title: "Өрмекші, құмырсқа, қарлығаш",
+                    category: "еңбек",
+                    categoryLabel: "Еңбек тәрбиесі",
+                    excerpt: "Атасы он жасар баласымен далада келе жатып, үш жәндіктің тынымсыз тіршілігін көрсетеді...",
+                    fullText: "Атасы он жасар баласымен далада келе жатып, баласынан сұрады:\n— Анау өрмекшіні көремісің, не істеп жүр?\n— Көремін, өрмек тоқып жүр.\n— Анау құмырсқаны көремісің?\n— Көремін, аузында бір нанның уағы бар, жүгіріп кетіп барады.\n— Жоғары қара, аспанда не көрінеді?\n— Жоғарыда қарлығаш ұшып жүр, аузында кесе шөп бар.\nСонда атасы айтты:\n— Олай болса, шырағым, ол кішкентай жәндіктер саған ғибрат: өрмекші маса-шыбынға тұзақ құрып жүр, өзіне азық даярлауға; құмырсқа бала-шағаларына тамақ аулап, бір түйір нан тапса да, өзі жемей, аузына тістеп, қуанғаннан үйіне жүгіріп қайтып барады; қарлығаш балапандарына ұя істеуге шөп жиып жүр. Жұмыссыз жүрген бір жан жоқ. Сені де құдай тағала босқа жүруге жаратпаған, жұмыс істеуге әдеттену керек, — деді.",
+                    moral: "Табиғаттағы әрбір тіршілік иесі еңбекпен өмір сүреді. Бала жастан еңбексүйгіштікке, жауапкершілікке үйренуі керек.",
+                    digitalIdea: "Бастауыш сынып оқушыларына арнап Kahoot немесе Quizizz платформасында табиғат пен еңбек туралы интерактивті викторина өткізу және қысқа бейнеролик (цифрлық әңгімелеу) түсіру."
+                },
+                {
+                    id: 5,
+                    title: "Бақша ағаштары",
+                    category: "адамгершілік",
+                    categoryLabel: "Адамгершілік",
+                    excerpt: "Жаздың әдемі бір күнінде, таңертең бір төре өзінің баласымен бақшаға барып, екеуі де егілген ағаштары мен гүл жапырақтарын көріп жүрді...",
+                    fullText: "Жаздың әдемі бір күнінде, таңертең бір төре өзінің баласымен бақшаға барып, екеуі де егілген ағаштары мен гүл жапырақтарын көріп жүрді.\n— Мынау ағаш неліктен тіп-тік, ана біреуі неге қисық біткен? — деп сұрады баласы.\n— Оның себебі, балам, анау ағашты бағу-қағумен өсірген, қисық бұтақтары болса кесіп. Мынау ағаш бағусыз, өз шығу қалыбымен өскен, — деді атасы.\n— Олай болса, бағу-қағуда көп мағына бар екен ғой, — деді баласы.\n— Бағу-қағуда көп мағына барында шек жоқ, шырағым; мұнан сен де өзіңе ғибрат алсаң болады; сен жас ағашсың, саған да күтім керек; мен сенің қате істеріңді түзеп, пайдалы іске үйретсем, сен менің айтқанымды ұғып, орнына келтірсең, жақсы, түзу кісі болып өсерсің; бағусыз бетіңмен кетсең, сен де мынау қисық біткен ағаштай қисық өсерсің, — деді.",
+                    moral: "Тәрбие мен білімнің адам тұлғасын қалыптастырудағы шешуші рөлі. Жас кезден дұрыс бағыт-бағдар алудың маңызы.",
+                    digitalIdea: "Болашақ педагогтер мен жоғары сынып оқушыларына арналған Mentimeter интерактивті сауалнамасы: «Тәрбие мен өзін-өзі дамытудың тепе-теңдігі» тақырыбында сөздер бұлтын (Word Cloud) құру."
+                }
+            ];
+
+            const storiesGrid = document.getElementById('stories-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const searchInput = document.getElementById('story-search');
+            
+            // Модаль элементтері
+            const storyModal = document.getElementById('story-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalCategory = document.getElementById('modal-category');
+            const modalTitle = document.getElementById('modal-title');
+            const modalText = document.getElementById('modal-text');
+            const modalMoral = document.getElementById('modal-moral');
+            const modalDigitalIdea = document.getElementById('modal-digital-idea');
+
+            let activeCategory = 'all';
+            let searchQuery = '';
+
+            function renderStories() {
+                storiesGrid.innerHTML = '';
+                const filtered = stories.filter(story => {
+                    const matchCat = activeCategory === 'all' || story.category === activeCategory;
+                    const matchSearch = story.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                        story.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+                    return matchCat && matchSearch;
+                });
+
+                if (filtered.length === 0) {
+                    storiesGrid.innerHTML = `
+                        <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200">
+                            <p class="text-slate-500 font-medium">Іздеу бойынша шығарма табылмады.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                filtered.forEach(story => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl p-6 border border-steppeGold/25 shadow-sm card-hover flex flex-col justify-between';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-tealDeep/10 text-tealDeep text-xs font-bold">${story.categoryLabel}</span>
+                                <span class="text-steppeGold text-lg">❖</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-slateDark mb-2">${story.title}</h3>
+                            <p class="text-sm text-slateDark/75 leading-relaxed mb-5 line-clamp-3">${story.excerpt}</p>
+                        </div>
+                        <button data-id="${story.id}" class="open-story-btn w-full py-2.5 px-4 rounded-xl bg-parchment hover:bg-tealDeep text-tealDeep hover:text-white font-semibold text-xs transition-colors border border-tealDeep/20 cursor-pointer">
+                            Толық оқу және цифрлық әдіс →
+                        </button>
+                    `;
+                    storiesGrid.appendChild(card);
+                });
+
+                // Модаль ашу оқиғалары
+                document.querySelectorAll('.open-story-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.getAttribute('data-id'));
+                        const story = stories.find(s => s.id === id);
+                        if (story) {
+                            modalCategory.textContent = story.categoryLabel;
+                            modalTitle.textContent = story.title;
+                            modalText.textContent = story.fullText;
+                            modalMoral.textContent = story.moral;
+                            modalDigitalIdea.textContent = story.digitalIdea;
+                            storyModal.classList.remove('hidden');
+                        }
+                    });
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-tealDeep', 'text-white');
+                        b.classList.add('bg-white', 'text-slateDark', 'border', 'border-slate-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-slateDark', 'border', 'border-slate-200');
+                    btn.classList.add('bg-tealDeep', 'text-white');
+                    activeCategory = btn.getAttribute('data-cat');
+                    renderStories();
+                });
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderStories();
+            });
+
+            closeModalBtn.addEventListener('click', () => storyModal.classList.add('hidden'));
+            storyModal.addEventListener('click', (e) => {
+                if (e.target === storyModal) storyModal.classList.add('hidden');
+            });
+
+            renderStories();
+
+            // 4. ИНТЕРАКТИВТІ ВИКТОРИНА (5 СҰРАҚ)
+            const quizQuestions = [
+                {
+                    question: "Ыбырай Алтынсариннің қазақ балаларына арнап жазған тұңғыш оқулығы қалай аталады?",
+                    options: [
+                        "«Қазақ хрестоматиясы» (1879 ж.)",
+                        "«Әліппе» (1912 ж.)",
+                        "«Оян, қазақ!» (1909 ж.)",
+                        "«Тіл-құрал» (1914 ж.)"
+                    ],
+                    correct: 0,
+                    explanation: "Дұрыс! 1879 жылы Орынборда жарық көрген «Қазақ хрестоматиясы» — қазақ балалар әдебиеті мен педагогикасының алғашқы іргетасы."
+                },
+                {
+                    question: "«Таза бұлақ» әңгімесіндегі үшінші жолаушы бұлақ басындағы жазуды қалай түсіндірді?",
+                    options: [
+                        "Көп сауда жасап, байлық жинау керек",
+                        "Көңілің мен бойыңды таза сақтап, үнемі рухани даму керек",
+                        "Тек өз отбасыңа ғана пайда әкелу керек",
+                        "Ешкіммен сөйлеспей, оқшау өмір сүру керек"
+                    ],
+                    correct: 1,
+                    explanation: "Дұрыс! Су бір орында тұрса лайланатыны сияқты, адам да үнемі білім алып, жан дүниесін таза ұстауы қажет."
+                },
+                {
+                    question: "Ыбырайдың «Көрнекілік әдісін» XXI ғасырдағы қай цифрлық технология ең тиімді алмастыра алады?",
+                    options: [
+                        "Тек мәтіндік құжаттарды басып шығару",
+                        "Интерактивті 3D-визуализация, VR/AR және мультимедиа",
+                        "Ұзақ дәрістерді аудиоға жазу",
+                        "Қағаз күнделік жүргізу"
+                    ],
+                    correct: 1,
+                    explanation: "Дұрыс! VR/AR және интерактивті модельдер оқушыға күрделі құбылыстарды көзбен көріп, тәжірибе жасауға мүмкіндік береді."
+                },
+                {
+                    question: "«Аз жұмысты қиынсынсаң — көп жұмысқа тап боларсың» деген түйін қай әңгімеден алынған?",
+                    options: [
+                        "«Бақша ағаштары»",
+                        "«Әке мен бала»",
+                        "«Қыпшақ Сейітқұл»",
+                        "«Бай баласы мен жарлы баласы»"
+                    ],
+                    correct: 1,
+                    explanation: "Дұрыс! «Әке мен бала» әңгімесінде ескі тағаны көтеруге ерінген баланың шие теру үшін он рет еңкейгені баяндалады."
+                },
+                {
+                    question: "Ыбырай Алтынсариннің пікірінше, оқушы тақырыпты түсінбесе, ең алдымен кім жауапты?",
+                    options: [
+                        "Оқушының өзі",
+                        "Ата-анасы",
+                        "Түсіндіре алмай отырған мұғалімнің өзі",
+                        "Оқулық авторлары"
+                    ],
+                    correct: 2,
+                    explanation: "Дұрыс! Бұл — педагогтің кәсіби шеберлігі мен әдістемелік икемділігіне қойылатын ең жоғары гуманистік талап."
+                }
+            ];
+
+            let currentQ = 0;
+            let score = 0;
+            let answered = false;
+
+            const qProgressText = document.getElementById('quiz-progress-text');
+            const qScoreText = document.getElementById('quiz-score-text');
+            const qProgressBar = document.getElementById('quiz-progress-bar');
+            const qQuestionEl = document.getElementById('quiz-question');
+            const qOptionsEl = document.getElementById('quiz-options');
+            const qFeedbackEl = document.getElementById('quiz-feedback');
+            const qNextBtn = document.getElementById('quiz-next-btn');
+            const qHeader = document.getElementById('quiz-header');
+            const qBody = document.getElementById('quiz-body');
+            const qResult = document.getElementById('quiz-result');
+            const resultRank = document.getElementById('result-rank');
+            const resultSummary = document.getElementById('result-summary');
+            const qRestartBtn = document.getElementById('quiz-restart-btn');
+
+            function loadQuestion() {
+                answered = false;
+                qFeedbackEl.classList.add('hidden');
+                qNextBtn.classList.add('hidden');
+
+                const q = quizQuestions[currentQ];
+                qProgressText.textContent = `Сұрақ ${currentQ + 1} / ${quizQuestions.length}`;
+                qScoreText.textContent = `Ұпай: ${score}`;
+                qProgressBar.style.width = `${((currentQ + 1) / quizQuestions.length) * 100}%`;
+                qQuestionEl.textContent = q.question;
+
+                qOptionsEl.innerHTML = '';
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-tealDeep bg-parchment/60 font-medium text-sm sm:text-base transition-all cursor-pointer flex items-center space-x-3';
+                    btn.innerHTML = `
+                        <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-xs font-bold text-tealDeep shrink-0">${String.fromCharCode(65 + idx)}</span>
+                        <span>${opt}</span>
+                    `;
+                    btn.addEventListener('click', () => handleAnswer(idx, btn));
+                    qOptionsEl.appendChild(btn);
+                });
+            }
+
+            function handleAnswer(selectedIdx, selectedBtn) {
+                if (answered) return;
+                answered = true;
+
+                const q = quizQuestions[currentQ];
+                const allBtns = qOptionsEl.querySelectorAll('button');
+
+                allBtns.forEach((b, i) => {
+                    b.classList.remove('hover:border-tealDeep');
+                    b.disabled = true;
+                    if (i === q.correct) {
+                        b.classList.remove('border-slate-200', 'bg-parchment/60');
+                        b.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+                    }
+                });
+
+                if (selectedIdx === q.correct) {
+                    score++;
+                    qScoreText.textContent = `Ұпай: ${score}`;
+                    qFeedbackEl.className = 'mt-5 p-4 rounded-xl text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300';
+                    qFeedbackEl.textContent = `✅ ${q.explanation}`;
+                } else {
+                    selectedBtn.classList.remove('border-slate-200', 'bg-parchment/60');
+                    selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                    qFeedbackEl.className = 'mt-5 p-4 rounded-xl text-sm font-medium bg-rose-100 text-rose-900 border border-rose-300';
+                    qFeedbackEl.textContent = `❌ Қате жауап. ${q.explanation}`;
+                }
+
+                qFeedbackEl.classList.remove('hidden');
+                qNextBtn.textContent = currentQ === quizQuestions.length - 1 ? 'Нәтижені көру 🏆' : 'Келесі сұрақ →';
+                qNextBtn.classList.remove('hidden');
+            }
+
+            qNextBtn.addEventListener('click', () => {
+                currentQ++;
+                if (currentQ < quizQuestions.length) {
+                    loadQuestion();
+                } else {
+                    showQuizResult();
+                }
+            });
+
+            function showQuizResult() {
+                qHeader.classList.add('hidden');
+                qBody.classList.add('hidden');
+                qResult.classList.remove('hidden');
+
+                resultSummary.textContent = `Сіз ${quizQuestions.length} сұрақтың ${score}-еуіне дұрыс жауап бердіңіз.`;
+                if (score === 5) {
+                    resultRank.textContent = "Үздік жаңашыл педагог!";
+                } else if (score >= 3) {
+                    resultRank.textContent = "Болашақ білікті педагог!";
+                } else {
+                    resultRank.textContent = "Ізденімпаз жас педагог!";
+                }
+            }
+
+            qRestartBtn.addEventListener('click', () => {
+                currentQ = 0;
+                score = 0;
+                qHeader.classList.remove('hidden');
+                qBody.classList.remove('hidden');
+                qResult.classList.add('hidden');
+                loadQuestion();
+            });
+
+            loadQuestion();
+
+            // 5. САБАҚ ЖОСПАРЫ ГЕНЕРАТОРЫ
+            const lessonTemplates = {
+                "1-4": {
+                    "білім": {
+                        title: "«Кел, балалар, оқылық!» — Интерактивті білім саяхаты",
+                        work: "«Кел, балалар, оқылық!» өлеңі",
+                        tool: "Wordwall + Canva презентациясы",
+                        steps: [
+                            "Қызығушылықты ояту (5 мин): Canva-да жасалған анимациялық иллюстрация арқылы Ыбырай атаның мектебіне виртуалды саяхат.",
+                            "Мағынаны тану (15 мин): Өлеңді мәнерлеп оқу, бейтаныс сөздердің мағынасын интерактивті тақтада ашу.",
+                            "Цифрлық бекіту (10 мин): Wordwall платформасында «Білім шамшырағы» сәйкестендіру ойынын орындау.",
+                            "Рефлексия (5 мин): Балалар стикерлерге бүгін үйренген 1 жаңа сөзін жазып, білім ағашына іледі."
+                        ]
+                    },
+                    "еңбек": {
+                        title: "«Еңбектің наны тәтті» — Жәндіктер әлемінен ғибрат",
+                        work: "«Өрмекші, құмырсқа, қарлығаш» әңгімесі",
+                        tool: "Kahoot! викторинасы + Аудиокітап",
+                        steps: [
+                            "Кіріспе (5 мин): Құмырсқа мен қарлығаштың еңбегі туралы қысқаша танымдық бейнеролик көрсету.",
+                            "Тыңдалым (12 мин): Әңгіменің аудио-нұсқасын тыңдау және кейіпкерлердің әрекетін талқылау.",
+                            "Интерактивті ойын (13 мин): Kahoot! арқылы «Кім не істейді?» жылдам сұрақ-жауап сайысы.",
+                            "Қорытынды (5 мин): Оқушылар өздері үйде көмектесетін пайдалы істерімен бөліседі."
+                        ]
+                    },
+                    "адамгершілік": {
+                        title: "«Жақсылық жасауға асық» — Мейірімділік сабағы",
+                        work: "«Әке мен бала» әңгімесі",
+                        tool: "Padlet виртуалды тақтасы",
+                        steps: [
+                            "Ой қозғау (5 мин): «Еңбекқорлық пен жалқаулық» тақырыбында суреттер бойынша әңгіме құрау.",
+                            "Мәтінмен жұмыс (15 мин): Әңгімені рөлге бөліп оқу және әкенің тәрбиелік тәсілін талдау.",
+                            "Цифрлық тапсырма (10 мин): Padlet тақтасына «Менің жасаған игі ісім» тақырыбында фото немесе қысқа жазба жүктеу.",
+                            "Рефлексия (5 мин): Бас бармақ әдісі арқылы сабақты бағалау."
+                        ]
+                    },
+                    "табиғат": {
+                        title: "«Табиғат — ортақ үйіміз» — Экологиялық тәрбие",
+                        work: "«Бақша ағаштары» әңгімесі",
+                        tool: "LearningApps интерактивті жаттығуы",
+                        steps: [
+                            "Кіріспе (5 мин): Түзу өскен ағаш пен қисық ағаштың суретін салыстыру.",
+                            "Талдау (15 мин): Ағашты баптау мен адамды тәрбиелеу арасындағы байланысты ашу.",
+                            "Цифрлық ойын (10 мин): LearningApps-та «Ағаш өсіру кезеңдері» пазлын жинау.",
+                            "Қорытынды (5 мин): Сынып бөлмесіндегі гүлдерге күтім жасау кестесін құру."
+                        ]
+                    }
+                },
+                "5-7": {
+                    "білім": {
+                        title: "«Өнер-білім бар жұрттар» — Болашақ мамандықтар әлемі",
+                        work: "«Өнер-білім бар жұрттар» өлеңі",
+                        tool: "Genially интерактивті плакаты + Mentimeter",
+                        steps: [
+                            "Кіріспе (7 мин): Mentimeter-де «Болашақта қандай технологиялар пайда болады?» сұрағына сөздер бұлтын құру.",
+                            "Талдау (15 мин): Ыбырайдың XIX ғасырда болжаған ғылым-білім жетістіктерін бүгінгі күнмен салыстыру.",
+                            "Жобалық жұмыс (15 мин): Топтар Genially платформасында «Ыбырай армандаған Қазақстан» инфографикасын жасайды.",
+                            "Бағалау (8 мин): Топтық қорғау және өзара бағалау."
+                        ]
+                    },
+                    "еңбек": {
+                        title: "«Еңбек түбі — береке» — Кәсіпкерлік пен еңбек мәдениеті",
+                        work: "«Қыпшақ Сейітқұл» әңгімесі",
+                        tool: "Google Forms + Canva инфографика",
+                        steps: [
+                            "Мәселе қою (7 мин): Көшпелі өмір мен отырықшы егіншіліктің артықшылықтарын талқылау.",
+                            "Мәтін талдау (15 мин): Сейітқұлдың ауылын асырау жолындағы басқарушылық шешімдерін зерттеу.",
+                            "Цифрлық кейс (15 мин): Canva-да Сейітқұлдың «бизнес-жоспарын» заманауи тілмен сызба түрінде ұсыну.",
+                            "Кері байланыс (8 мин): Google Forms арқылы рефлексия парағын толтыру."
+                        ]
+                    },
+                    "адамгершілік": {
+                        title: "«Таза бұлақ» — Адалдық пен рухани тазалық",
+                        work: "«Таза бұлақ» әңгімесі",
+                        tool: "Miro интерактивті тақтасы + Quizizz",
+                        steps: [
+                            "Эпиграфпен жұмыс (5 мин): «Ей, жолаушы, болсаң, осы таза бұлақтай бол!» нақылының мәнін ашу.",
+                            "Топтық талқылау (15 мин): Үш жолаушының пікірін Miro тақтасындағы Венн диаграммасына салу.",
+                            "Цифрлық бекіту (15 мин): Quizizz платформасында шығарма бойынша аналитикалық тест тапсыру.",
+                            "Қорытынды (10 мин): «Цифрлық ортадағы тазалық (киберэтика)» эссе-ойтолғау жазу."
+                        ]
+                    },
+                    "табиғат": {
+                        title: "«Табиғат пен адам үйлесімі» — Эко-сана қалыптастыру",
+                        work: "«Өзен» өлеңі және табиғат лирикасы",
+                        tool: "Google Earth + Canva постер",
+                        steps: [
+                            "Виртуалды саяхат (7 мин): Google Earth арқылы Қазақстанның ірі өзендері мен Торғай даласын көру.",
+                            "Әдеби талдау (15 мин): «Өзен» өлеңіндегі көркемдегіш құралдар мен табиғаттың тіршілік көзі екенін талдау.",
+                            "Шығармашылық жұмыс (15 мин): Су ресурстарын қорғауға арналған әлеуметтік цифрлық постер әзірлеу.",
+                            "Рефлексия (8 мин): «Табиғатқа хат» айдарымен ой бөлісу."
+                        ]
+                    }
+                },
+                "8-9": {
+                    "білім": {
+                        title: "«Ағартушылық идеясынан — Цифрлық трансформацияға»",
+                        work: "Ыбырай Алтынсариннің педагогикалық хаттары мен мақалалары",
+                        tool: "AI-құралдар + Padlet дебат тақтасы",
+                        steps: [
+                            "Проблемалық сұрақ (8 мин): «Жасанды интеллект дәуірінде Ыбырайдың оқу туралы идеялары өзекті ме?»",
+                            "Зерттеу кезеңі (15 мин): Оқушылар Ыбырайдың Н.И. Ильминскийге жазған хаттарынан білім беру әдістемесі туралы дәйексөздер табады.",
+                            "Цифрлық дебат (15 мин): Padlet тақтасында «Дәстүрлі кітап» және «Цифрлық білім» позицияларын дәлелдермен қорғау.",
+                            "Қорытынды (7 мин): Әр оқушы өзінің жеке білім алу траекториясын құрады."
+                        ]
+                    },
+                    "еңбек": {
+                        title: "«Кәсіби бағдар және Еңбек нарығы»",
+                        work: "«Бай баласы мен жарлы баласы» әңгімесі",
+                        tool: "Trello / Notion жобалық тақтасы",
+                        steps: [
+                            "Салыстырмалы талдау (10 мин): Асан мен Үсеннің өмірлік дағдыларын (Hard & Soft skills) салыстыру.",
+                            "Кейс-стади (15 мин): Үсеннің дағдарыс жағдайындағы сыни ойлауы мен бейімделгіштігін талдау.",
+                            "Цифрлық тәжірибе (15 мин): Notion немесе Trello-да «Менің кәсіби даму жоспарым» тақтасын құрастыру.",
+                            "Рефлексия (5 мин): Сабақтан түйген басты өмірлік қағиданы тұжырымдау."
+                        ]
+                    },
+                    "адамгершілік": {
+                        title: "«Әлеуметтік әділеттілік және Гуманизм»",
+                        work: "«Киіз үй мен ағаш үй» және «Мейірімді бала» әңгімелері",
+                        tool: "Google Sites портфолио + Подкаст жазу",
+                        steps: [
+                            "Пікірталас (8 мин): Қоғамдағы мейірімділік пен жауапкершілік құндылықтары.",
+                            "Мәтіндік интерпретация (15 мин): Шығармалардағы гуманистік идеяларды қазіргі қоғам мәселелерімен байланыстыру.",
+                            "Медиа-жоба (17 мин): Топтар 2 минуттық аудио-подкаст («Ыбырай тағылымы») жазып, сыныпқа ұсынады.",
+                            "Бағалау (5 мин): Критериалды бағалау парағы бойынша қорытындылау."
+                        ]
+                    },
+                    "табиғат": {
+                        title: "«Тұрақты даму мақсаттары (SDG) және Ыбырай мұрасы»",
+                        work: "«Жаз», «Өзен» өлеңдері мен табиғат туралы әңгімелері",
+                        tool: "Canva инфографика + Интерактивті карта",
+                        steps: [
+                            "Кіріспе (7 мин): БҰҰ-ның Тұрақты даму мақсаттары (экология) мен Ыбырай шығармаларының үндестігі.",
+                            "Аналитика (15 мин): Ағартушы шығармаларындағы туған жер табиғатын аялау идеясын зерттеу.",
+                            "Жобалау (18 мин): Өз өңірінің экологиялық мәселесін шешуге бағытталған цифрлық презентация жасау.",
+                            "Қорытынды (5 мин): «Жасыл мектеп» бастамасына ұсыныстар жинау."
+                        ]
+                    }
+                }
+            };
+
+            const gradeSelect = document.getElementById('grade-select');
+            const valueSelect = document.getElementById('value-select');
+            const generateBtn = document.getElementById('generate-lesson-btn');
+            const lessonBadge = document.getElementById('lesson-badge');
+            const lessonTitle = document.getElementById('lesson-title');
+            const lessonDetails = document.getElementById('lesson-details');
+            const copyLessonBtn = document.getElementById('copy-lesson-btn');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+
+            function updateLessonPlan() {
+                const grade = gradeSelect.value;
+                const val = valueSelect.value;
+                const gradeText = gradeSelect.options[gradeSelect.selectedIndex].text.split(' ')[0] + " сынып";
+                const valText = valueSelect.options[valueSelect.selectedIndex].text;
+
+                const plan = lessonTemplates[grade][val];
+                lessonBadge.textContent = `${gradeText} • ${valText}`;
+                lessonTitle.textContent = plan.title;
+
+                lessonDetails.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold text-steppeGold uppercase">📖 Негізгі шығарма:</span>
+                            <div class="font-bold text-tealDeep mt-1">${plan.work}</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold text-steppeGold uppercase">💻 Цифрлық платформа:</span>
+                            <div class="font-bold text-tealDeep mt-1">${plan.tool}</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-tealDeep uppercase block mb-3">📋 Сабақтың құрылымдық кезеңдері:</span>
+                        <ul class="space-y-2.5">
+                            ${plan.steps.map(step => `<li class="flex items-start space-x-2"><span class="text-steppeGold font-bold">•</span><span>${step}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            generateBtn.addEventListener('click', () => {
+                updateLessonPlan();
+                showToast("Жаңа цифрлық сабақ жоспары құрастырылды!");
+            });
+
+            // Алғашқы жүктелгенде әдепкі жоспарды көрсету
+            updateLessonPlan();
+
+            // Алмасу буферіне көшіру (document.execCommand арқылы сенімді жұмыс)
+            copyLessonBtn.addEventListener('click', () => {
+                const textToCopy = `${lessonBadge.textContent}\n${lessonTitle.textContent}\n\n${lessonDetails.innerText}`;
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = textToCopy;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast("Сабақ жоспары алмасу буферіне көшірілді!");
+                } catch (err) {
+                    showToast("Көшіру кезінде қате шықты.");
+                }
+                document.body.removeChild(tempTextarea);
+            });
+
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toast.classList.remove('hidden');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            }
+
+            // 6. МОБИЛЬДІ МӘЗІР ЖӘНЕ СКРОЛЛ ИНДИКАТОРЫ
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
